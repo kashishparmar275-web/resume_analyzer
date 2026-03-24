@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Resume Analyzer</title>
+    </head>
+    <body>
+        <h1>Resume Analyzer</h1>
+
+        <form method="post">
+
+            <label>Select Job Role:</label>
+            <br><br>
+
+            <select name="role">
+                <option value="1">Data Science</option>
+                <option value="2">Accounting</option>
+            </select>
+            <br><br>
+
+            <label>Paste your Resume:</label>
+            <br><br>
+
+
+            <textarea name="resume" rows="10" cols="40"></textarea>
+
+            <br><br>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        <h3>Skills Found:</h3>
+        {% for s in found_skills %}
+        <p>{{ s }}</p>
+        {% endfor %}
+
+        <h3>Missing Skills:</h3>
+        {% for s in missing_skills %}
+        <p>{{ s }}</p>
+        {% endfor %}
+
+        <h3>Skill Match Percentage: {{ percentage }}%</h3>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
